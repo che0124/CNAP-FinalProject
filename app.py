@@ -1,3 +1,5 @@
+import os
+import secrets
 from flask import Flask, render_template, redirect, url_for, flash ,request, jsonify, session
 import sqlite3
 import bcrypt
@@ -5,7 +7,7 @@ from functools import wraps
 from datetime import datetime
 
 app = Flask(__name__)
-app.secret_key = 'secret_key'
+app.secret_key = os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
 DATABASE = 'CNAP-FinalProject.db'
 
 def get_db():
@@ -35,7 +37,7 @@ def login_required(f):
 
 def hash_password(password):
     password = password.encode('utf-8')
-    hashed_password = bcrypt.hashpw(password)
+    hashed_password = bcrypt.hashpw(password, bcrypt.gensalt())
     return hashed_password
 
 @app.route('/register', methods=['GET', 'POST'])
@@ -388,4 +390,4 @@ def like_post(post_id):
         return jsonify({'success': 'Liked successfully', 'liked': True}), 200
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run()

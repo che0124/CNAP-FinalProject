@@ -1,2 +1,6 @@
 ### Database ###
 CNAP-FinalProject.db
+.venv/
+__pycache__/
+.env
+*.db-*
